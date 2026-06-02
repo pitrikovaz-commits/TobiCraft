@@ -1,0 +1,36 @@
+{
+  "levels": [
+    {
+      "id": 1,
+      "biome": "LOUKA",
+      "subject": "math",
+      "topic": "Sčítání do 100",
+      "type": "generate_add",
+      "min": 10,
+      "max": 90
+    },
+    {
+      "id": 2,
+      "biome": "LES",
+      "subject": "czech",
+      "topic": "Vyjmenovaná slova po B",
+      "type": "list",
+      "questions": [
+        {"q": "B_t doma", "a": "Y"},
+        {"q": "B_babka", "a": "I"},
+        {"q": "Pob_hat", "a": "Í"},
+        {"q": "B_strozraký", "a": "Y"}
+      ]
+    },
+    {
+      "id": 3,
+      "biome": "DŮL",
+      "subject": "math",
+      "topic": "Velké násobení s rozkladem",
+      "type": "generate_multi",
+      "min_n1": 11,
+      "max_n1": 99,
+      "n2": "random"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tobicraft - Crafting Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-viewport">
+        <!-- HUD (❤️ a XP) -->
+        <div class="hud">
+            <div id="hp-bar">❤️❤️❤️❤️❤️</div>
+            <div id="xp-counter">XP: 0</div>
+        </div>
+
+        <!-- ÚVODNÍ OBRAZOVKA (Tobicraft Logo a Výběr) -->
+        <div id="screen-menu" class="screen">
+            <div class="logo-box">
+                <h1 class="tobicraft-title">TOBICRAFT</h1>
+            </div>
+            <p class="subtitle">Co se dnes chceš naučit craftit?</p>
+            
+            <div class="menu-buttons">
+                <button class="mc-btn-large" onclick="game.showLevelSelect('matematika')">
+                    <span class="btn-icon">⚔️</span> MATEMATIKA
+                </button>
+                <button class="mc-btn-large" onclick="game.showLevelSelect('cestina')">
+                    <span class="btn-icon">📜</span> ČEŠTINA
+                </button>
+            </div>
+        </div>
+
+        <!-- HERNÍ OBRAZOVKA (Schovaná na startu) -->
+        <div id="screen-game" class="screen hidden">
+            <div id="quest-label">NOVÝ ÚKOL</div>
+            <div id="display-area">---</div>
+            <div id="interaction-area"></div>
+        </div>
+
+<div class="inventory-grid">
+            <div class="inv-slot" title="Dřevo">
+                <img src="wood.png" alt="Dřevo" class="inv-icon">
+                <span id="inv-wood" class="inv-count">0</span>
+            </div>
+            <div class="inv-slot" title="Kámen">
+                <img src="stone.png" alt="Kámen" class="inv-icon">
+                <span id="inv-stone" class="inv-count">0</span>
+            </div>
+            <div class="inv-slot" title="Železo">
+                <img src="iron_ingot.png" alt="Železo" class="inv-icon">
+                <span id="inv-iron-ingot" class="inv-count">0</span>
+            </div>
+            <div class="inv-slot" title="Papír">
+                <img src="paper.webp" alt="Papír" class="inv-icon">
+                <span id="inv-paper" class="inv-count">0</span>
+            </div>
+            <div class="inv-slot" title="Vlna">
+                <img src="wool.png" alt="Vlna" class="inv-icon">
+                <span id="inv-wool" class="inv-count">0</span>
+            </div>
+            <div class="inv-slot" title="Diamant">
+                <img src="diamond.webp" alt="Diamant" class="inv-icon">
+                <span id="inv-diamond" class="inv-count">0</span>
+            </div>
+            <div class="inv-slot" title="Prach">
+                <img src="gunpowder.png" alt="Střelný prach" class="inv-icon">
+                <span id="inv-gunpowder" class="inv-count">0</span>
+            </div>
+            <div class="inv-slot" title="Tyčka">
+                <img src="stick.webp" alt="Tyčka" class="inv-icon">
+                <span id="inv-stick" class="inv-count">0</span>
+            </div>
+        </div>
+
+    <!-- Skripty s učivem -->
+ 
+    <script src="seznam_uciva.js"></script>
+
+<script src="scitani_odcitani_do_100.js"></script>
+<script src="nasobeni_deleni_2.js"></script>
+<script src="nasobeni_deleni_3.js"></script>
+<script src="nasobeni_deleni_4.js"></script>
+<script src="nasobeni_deleni_5.js"></script>
+<script src="nasobeni_deleni_6.js"></script>
+<script src="nasobeni_deleni_7.js"></script>
+<script src="nasobeni_deleni_8.js"></script>
+<script src="nasobeni_deleni_9.js"></script>
+<script src="nasobeni_deleni_10.js"></script>
+<script src="dvojciferne_nasobeni_rozklad.js"></script>
+<script src="zkouska_spravnosti_scitani_odcitani.js"></script>
+<script src="zkouska_spravnosti_nasobeni_deleni.js"></script>
+<script src="data_zavorky.js"></script>
+<script src="opakovani_vse.js"></script>
+
+<script src="tvrde_mekke_souhlasky.js"></script>
+<script src="data_mix_b_m.js"></script>
+<script src="vyjmenovana_slova_b.js"></script>
+<script src="tvrde_mekke_souhlasky.js"></script>
+<script src="parove_souhlasky.js"></script>
+<script src="vyjmenovana_slova_BL_mix.js"></script>
+<script src="pravopis_u.js"></script>
+<script src="vyjmenovana_slova_l.js"></script>
+<script src="vyjmenovana_slova_m.js"></script>
+<script src="vyjmenovana_slova_p.js"></script>
+<script src="vyjmenovana_slova_s.js"></script>
+<script src="vyjmenovana_slova_v.js"></script>
+<script src="vyjmenovana_slova_z.js"></script>
+<script src="vyjmenovana_slova_BLM_velky_mix.js"></script>
+<script src="vyjmenovana_slova_BLMPS_final_mix.js"></script>
+<script src="vyjmenovana_slova_BLMPSV_komplet.js"></script>
+<script src="diktat_str_85_4.js"></script>
+<script src="data_mix_b_m.j"></script>
+
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+/* --- ZÁKLADNÍ NASTAVENÍ --- */
+.hidden { display: none !important; }
+
+body {
+    background-color: #1a1a1a;
+    margin: 0;
+    padding: 0; /* ZMĚNA: Vynulováno, aby pozadí sedělo přesně na okrajích */
+    
+    /* Zajištění, že body spolkne celou obrazovku */
+    width: 100vw;
+    height: 100vh;
+    overflow-x: hidden; /* Zabrání vodorovnému posouvání */
+    
+    display: flex;
+    flex-direction: column; 
+    justify-content: flex-start;
+    align-items: center;
+    
+    font-family: 'MinecraftBedrock', 'VT323', monospace; /* Tady máš případně i nový font */
+    background-image: url('bricks_2_learn_bg.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    image-rendering: pixelated; 
+}
+
+#game-viewport {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.2); /* Jemné ztmavení pro čitelnost */
+}
+
+/* --- HUD (Horní lišta) --- */
+.hud {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 2rem;
+    color: #fff;
+    text-shadow: 2px 2px #000;
+}
+/* --- MINECRAFT SRDÍČKA (ŽIVOTY) --- */
+#hp-bar {
+    display: flex;       /* Seřadí srdíčka pěkně do vodorovné řady */
+    flex-direction: row;
+    gap: 4px;            /* Malá mezera mezi jednotlivými srdíčky */
+    align-items: center;
+}
+
+.hud-heart {
+    width: 28px;         /* Velikost srdíčka na obrazovce (můžeš upravit podle potřeby) */
+    height: 28px;
+    object-fit: contain;
+    
+    /* KLÍČOVÉ PRO MINECRAFT: Ostré pixely u pixel-art textury */
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    
+    /* Jemný stín pod srdíčky, aby lépe vystupovala z pozadí */
+    filter: drop-shadow(1px 2px 1px rgba(0,0,0,0.5));
+}
+
+#xp-counter { color: #fff; }
+
+/* --- ÚVODNÍ OBRAZOVKA --- */
+.screen {
+    position: fixed; /* Přišpendlí obrazovku pevně na okno prohlížeče */
+    top: 60px !important;
+    left: 0;
+    width: 100vw;    /* Roztáhne se na 100 % šířky monitoru */
+    height: 100vh;   /* Roztáhne se na 100 % výšky monitoru */
+    
+    box-sizing: border-box;
+    padding: 20px;   /* Bezpečný odstup pro obsah, aby se úkoly nelepily na displej */
+    
+    text-align: center;
+    overflow-y: auto; /* Kdyby bylo hodně úkolů pod sebou, dovolí to uvnitř scrollovat */
+}
+
+.logo {
+    font-family: 'VT323', monospace; 
+    font-size: 5.5rem; 
+    color: #FFAA00; 
+    text-shadow: 4px 4px #000, 7px 7px #2c2c2c; 
+    letter-spacing: 4px; 
+    margin-bottom: 0px; 
+    margin-top: 0px;
+    text-align: center;
+}
+
+.logo-box {
+    background: rgba(45, 52, 63, 0.85); /* Tmavý box pod logem */
+    padding: 10px 60px;
+    border-radius: 8px;
+    display: inline-block;
+    margin-bottom: 20px;
+    border: 4px solid #1a1a1a;
+}
+
+
+.subtitle {
+    color: #fff;
+    font-size: 2.0rem;
+margin-top: 5px !important;
+    margin-bottom: 15px !important;
+}
+/* --- HERNÍ PLOCHA (DISPLAY AREA) --- */
+#display-area {
+    font-family: 'VT323', monospace;
+    font-size: 3rem; /* Obří písmo pro příklady */
+    color: #fff;
+    margin-bottom: 30px;
+    padding: 0px;
+    background: rgba(0, 0, 0, 0.3); /* Jemné ztmavení pod textem pro čitelnost */
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* --- INTERAKČNÍ ZÓNA (INPUT A OK) --- */
+#interaction-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px; /* Přitáhne tlačítko blíž k inputu */
+}
+
+/* --- VYLEPŠENÝ INPUT --- */
+.mc-input {
+    font-family: 'VT323', monospace;
+    font-size: 3rem !important;
+    width: 150px;
+    height: 80px;
+    text-align: center;
+    background-color: #c6c6c6;
+    border: 4px solid #000;
+    border-top-color: #555; /* Minecraft 3D efekt */
+    border-left-color: #555;
+    box-shadow: inset -4px -4px 0px #fff;
+    outline: none;
+}
+
+.mc-input:focus {
+    border-color: #3c8527; /* Zelená barva při psaní */
+}
+
+/* --- TLAČÍTKO OK --- */
+.mc-btn-large {
+    font-family: 'VT323', monospace;
+    font-size: 2rem;
+    padding: 15px 40px;
+    cursor: pointer;
+    background-color: #7a7a7a;
+    color: white;
+    border: 4px solid #000;
+    box-shadow: inset -4px -4px 0px #333, inset 4px 4px 0px #fff;
+    text-transform: uppercase;
+}
+
+.mc-btn-large:hover {
+    background-color: #3c8527; /* Změna barvy na "Minecraft trávu" při najetí */
+}
+
+.mc-btn-large:active {
+    box-shadow: inset 4px 4px 0px #333; /* Efekt stisknutí */
+    transform: translateY(2px);
+}
+
+/* --- ANIMACE PRO CHYBU --- */
+.error-shake {
+    animation: shake 0.3s;
+    border-color: red !important;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    50% { transform: translateX(10px); }
+    75% { transform: translateX(-10px); }
+    100% { transform: translateX(0); }
+}
+.btn-icon {
+    font-size: 2.5rem;
+}
+
+/* --- INVENTÁŘ (Dole) --- */
+.inventory-grid {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    
+    /* Tyto dva řádky drží políčka vodorovně */
+    display: flex !important;
+    flex-direction: row !important; 
+    
+    gap: 2px;
+    background: #c6c6c6;
+    padding: 4px;
+    border: 4px solid #000;
+    z-index: 100;
+}
+
+/* Styl pro Minecraft textury uvnitř inventáře */
+.inv-slot {
+    position: relative; /* Zabezpečí, že číslo zůstane správně viset přes obrázek */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 48px;  /* Přizpůsob si velikost políčka podle potřeby */
+    height: 48px;
+}
+
+.inv-icon {
+    width: 80%;       /* Obrázek vyplní většinu políčka */
+    height: 80%;
+    object-fit: contain;
+    
+    /* KLÍČOVÉ PRO MINECRAFT GRAPHICS: Udrží pixely ostré */
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* Pojistka, aby číselné počítadlo bylo vždy vidět nahoře nad obrázkem */
+.inv-count {
+    position: absolute;
+    bottom: 2px;
+    right: 4px;
+    z-index: 10;
+    text-shadow: 1px 1px 2px #000; /* Lepší čitelnost čísla na obrázku */
+}
+
+/* Animace přidané suroviny */
+@keyframes bounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+}
+.added {
+    animation: bounce 0.4s ease;
+}
+/* --- 5. MATEMATIKA A VSTUPY (MINECRAFT STYLE) --- */
+.math-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+}
+
+/* Velké textové pole ve stylu Minecraft chatu / příkazové řádky */
+#math-input {
+    font-family: 'VT323', monospace;
+    font-size: 2.8rem;
+    width: 90%;
+    max-width: 550px;
+    background-color: #2e2e2e; /* Tmavě šedé pozadí */
+    color: #ffffff; /* Bílý text */
+    padding: 12px 20px;
+    text-align: left; /* Zarovnání doleva jako v chatu, případně center podle chuti */
+    outline: none;
+    
+    /* Minecraft 3D zapuštěný okraj */
+    border: 4px solid;
+    border-top-color: #1c1c1c;
+    border-left-color: #1c1c1c;
+    border-right-color: #5c5c5c;
+    border-bottom-color: #5c5c5c;
+    
+    box-shadow: inset 2px 2px 5px rgba(0,0,0,0.5);
+    box-sizing: border-box;
+}
+
+#math-input:focus {
+    border-color: #55FF55; /* Zelené zvýraznění při psaní */
+}
+
+/* Stylování placeholderu (Zadej doplňující písmena...) */
+#math-input::placeholder {
+    color: #a0a0a0;
+    opacity: 0.8;
+}
+.mc-btn {
+    /* Použijeme naše nově nahrané písmo */
+    font-family: 'MinecraftBedrock', sans-serif !important;
+    
+    /* Velikost textu - u tohoto štíhlého písma klidně kolem 1.3rem */
+    font-size: 1.3rem !important; 
+    
+    
+    /* Všechny tvoje ostatní styly (background, border atd.) nechej tak, jak jsou */
+}
+
+/* Úprava herního tlačítka pro OK, aby bylo přesně pod/vedle boxu */
+.mc-btn-ok {
+    background: #5c5c5c;
+    border: 4px solid #000;
+    box-shadow: inset -4px -4px #1c1c1c, inset 4px 4px #8b8b8b;
+    padding: 10px 30px;
+    min-width: 120px;
+    cursor: pointer;
+    font-family: 'VT323', monospace;
+    font-size: 2.5rem;
+    color: #fff;
+    text-shadow: 2px 2px #000;
+    transition: all 0.1s;
+}
+
+.mc-btn-ok:hover {
+    background: #3f7614; /* Minecraft zelená */
+    box-shadow: inset -4px -4px #1c1c1c, inset 4px 4px #5a8a2a;
+}
+
+.mc-btn-ok:active {
+    box-shadow: inset 4px 4px #1c1c1c, inset -4px -4px #8b8b8b;
+}
+
+/* --- TLAČÍTKO MATEMATIKA (Doly - Kamenný/Kovový vzhled) --- */
+.btn-mat {
+    background: #5c5c5c !important;
+    border: 4px solid #000 !important;
+    box-shadow: inset -4px -4px #2c2c2c, inset 4px 4px #9e9e9e !important;
+    color: #ffffff !important;
+    
+    /* Zvětšení a prostor */
+    font-size: 1.2rem !important; /* Větší písmo */
+    padding: 18px 35px !important; /* Hodně vzduchu nahoře/dole a po stranách */
+    width: 90% !important; /* Roztáhnout přes většinu boxu */
+    max-width: 450px !important; /* Ale ne zase úplně do krajů obrazovky */
+}
+
+.btn-mat:hover {
+    background: #7a7a7a !important;
+    box-shadow: inset -4px -4px #3a3a3a, inset 4px 4px #bebebe !important;
+    color: #ffff55 !important; /* Text při najetí zežloutne */
+}
+
+/* --- TLAČÍTKO ČEŠTINA (Knihovna - Útulný dřevěný/knižní vzhled) --- */
+.btn-ces {
+    background: #8b4513 !important; /* Cihlově hnědá jako police na knihy */
+    border: 4px solid #000 !important;
+    box-shadow: inset -4px -4px #5c2e0b, inset 4px 4px #b87333 !important;
+    color: #ffffff !important;
+    
+    /* Zvětšení a prostor */
+    font-size: 1.2rem !important;
+    padding: 18px 35px !important;
+    width: 90% !important;
+    max-width: 450px !important;
+}
+
+.btn-ces:hover {
+    background: #a0522d !important;
+    box-shadow: inset -4px -4px #6e3612, inset 4px 4px #cd853f !important;
+    color: #ffff55 !important;
+}
+
+@font-face {
+    font-family: 'MinecraftBedrock';
+    /* Do url() napiš PŘESNÝ název souboru, jak se jmenuje u tebe ve složce */
+    src: url('VT323-Regular.ttf') format('truetype'); 
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* --- OPRAVENÁ ANIMACE ZÍSKÁNÍ ITEMU (PRO OBRÁZKY) --- */
+.flying-item-container {
+    position: fixed;
+    top: 50vh;
+    left: 50vw;
+    
+    margin-top: -4rem; /* Polovina z 8rem pro přesné vystředění */
+    margin-left: -4rem;
+    width: 8rem;  /* Trošku jsme to zvětšili, aby obrázek vyniknul */
+    height: 8rem;
+    
+    z-index: 99999;
+    pointer-events: none;
+    animation: itemPopAndFly 1.2s ease-in-out forwards;
+}
+
+/* Styl pro samotný obrázek uvnitř létajícího kontejneru */
+.flying-item-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    
+    /* KLÍČOVÉ PRO MINECRAFT: Zařídí ostré pixely u pixel-artu místo rozmazání */
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    
+    /* Stín pod obrázkem, aby to vypadalo 3D */
+    filter: drop-shadow(0px 10px 8px rgba(0,0,0,0.5));
+}
+
+@keyframes itemPopAndFly {
+    0% {
+        top: 50vh;
+        left: 50vw;
+        opacity: 0;
+        transform: scale(0) rotate(0deg);
+    }
+    30% {
+        top: 43vh;
+        left: 50vw;
+        opacity: 1;
+        transform: scale(1.4) rotate(-15deg); /* Item se při vyskočení mírně nakloní, vypadá to dynamičtěji */
+    }
+    50% {
+        top: 46vh;
+        left: 50vw;
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+    100% {
+        top: 85vh; 
+        left: 50vw;
+        opacity: 0;
+        transform: scale(0.1) rotate(45deg); /* Při pádu do inventáře se protočí a zmenší */
+    }
+}
